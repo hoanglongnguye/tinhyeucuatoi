@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ Niệm Yêu Đương - Mobile Version</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap');
+
+        :root {
+            --pink-bg: #fbc4cb;
+            --pink-light: #fff0f3;
+            --pink-main: #ff758f;
+            --pink-dark: #c9184a;
+            --board-bg: #eddcd2;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffb3c1 0%, #ffc6ff 100%);
+            padding: 15px 15px 80px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .clouds-decor {
+            position: fixed;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background: radial-gradient(circle at 50% 100%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(15px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-bubble {
+            position: fixed;
+            bottom: -30px;
+            background: rgba(255, 117, 143, 0.4);
+            display: inline-block;
+            height: 16px;
+            width: 16px;
+            transform: rotate(-45deg);
+            animation: floatMobile 7s infinite linear;
+            z-index: 0;
+        }
+        .heart-bubble:before, .heart-bubble:after {
+            content: "";
+            background: rgba(255, 117, 143, 0.4);
+            border-radius: 50%;
+            height: 16px;
+            width: 16px;
+            position: absolute;
+        }
+        .heart-bubble:before { top: -8px; left: 0; }
+        .heart-bubble:after { left: 8px; top: 0; }
+
+        @keyframes floatMobile {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.6); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(-45deg) scale(1.1); opacity: 0; }
+        }
+
+        header {
+            text-align: center;
+            z-index: 10;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 3px 8px rgba(201, 24, 74, 0.25);
+            width: 100%;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            margin-top: 5px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .content-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .photo-board {
+            background: var(--board-bg);
+            border: 8px solid #e1cebf;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .polaroid-card {
+            background: #ffffff;
+            padding: 10px 10px 18px 10px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            border-radius: 2px;
+            position: relative;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .polaroid-card::before {
+            content: "📌";
+            position: absolute;
+            top: -10px;
+            left: 46%;
+            font-size: 1rem;
+            z-index: 5;
+        }
+
+        .polaroid-card:nth-child(even) { transform: rotate(1deg); }
+        .polaroid-card:nth-child(odd) { transform: rotate(-1deg); }
+
+        .polaroid-card:active {
+            transform: scale(1.02) rotate(0deg);
+        }
+
+        .polaroid-card img,
+        .polaroid-card video {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .polaroid-card .video-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .polaroid-card .meta {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .polaroid-card .meta .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15rem;
+            color: #222;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .polaroid-card .meta .date {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        /* Responsive: Màn hình nhỏ (dưới 360px) */
+        @media (max-width: 360px) {
+            body {
+                padding: 8px 8px 70px 8px;
+            }
+            .photo-board {
+                padding: 8px;
+                gap: 12px;
+                border-width: 5px;
+            }
+            .polaroid-card {
+                padding: 6px 6px 14px 6px;
+            }
+            .polaroid-card .meta .title {
+                font-size: 0.95rem;
+            }
+            .polaroid-card img,
+            .polaroid-card video {
+                aspect-ratio: 4 / 3;
+            }
+        }
+
+        /* Responsive: Màn hình lớn hơn (tablet nhỏ) */
+        @media (min-width: 500px) {
+            .content-layout {
+                max-width: 520px;
+            }
+            .photo-board {
+                padding: 16px;
+                gap: 20px;
+            }
+            .polaroid-card {
+                padding: 12px 12px 22px 12px;
+            }
+        }
+
+        /* Lightbox / Viewer popup */
+        .viewer-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .viewer-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .viewer-content {
+            max-width: 95%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .viewer-content img,
+        .viewer-content video {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .viewer-content .viewer-name {
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+        .viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 505;
+        }
+
+        .notebook-section {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 18px;
+        }
+
+        .notebook-section h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--pink-dark);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed var(--pink-light);
+            padding-bottom: 6px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: var(--pink-light);
+            border-radius: 8px;
+            border-left: 3px solid var(--pink-main);
+        }
+
+        .timeline-item .t-date {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            white-space: nowrap;
+        }
+
+        .timeline-item .t-text {
+            font-size: 0.85rem;
+            color: #555;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-action-bar {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+
+        .floating-btn {
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-dark) 100%);
+            color: white;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(201, 24, 74, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .floating-btn:active {
+            transform: scale(0.9);
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .popup-body {
+            background: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.active .popup-body { transform: translateY(0); }
+
+        .popup-body h3 { color: var(--pink-dark); font-size: 1.2rem; margin-bottom: 5px;}
+        .popup-body input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .popup-body input:focus { border-color: var(--pink-main); }
+        
+        .popup-body button {
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .popup-body .btn-submit { background: var(--pink-main); color: white; }
+        .popup-body .btn-close { background: #f5f5f5; color: #666; margin-top: 4px;}
+
+        .media-count {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--pink-dark);
+            font-weight: 700;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clouds-decor"></div>
+
+    <header>
+        <h1>Kỷ Niệm Yêu Đương</h1>
+        <p>Hành trình nắm tay đầy hạnh phúc 💕</p>
+    </header>
+
+    <div class="content-layout">
+        <div class="photo-board" id="mobilePhotoBoard">
+            <!-- Media gallery will be loaded dynamically from img/ folder -->
+        </div>
+        <p class="media-count" id="mediaCount"></p>
+
+        <div class="notebook-section">
+            <h2>Sổ Tay Tình Yêu</h2>
+            <div class="timeline" id="mobileTimeline">
+                <div class="timeline-item">
+                    <span class="t-date">12/03/2008</span>
+                    <span class="t-text">Công chúa nhỏ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-action-bar">
+        <button class="floating-btn" onclick="openPopup(true)">✍️</button>
+    </div>
+
+    <div class="popup-overlay" id="mobilePopup">
+        <div class="popup-body">
+            <h3>Lưu Giữ Khoảnh Khắc Mới</h3>
+            <input type="text" id="mImgUrl" placeholder="Dán link ảnh người yêu vào đây...">
+            <input type="text" id="mImgTitle" placeholder="Tên kỷ niệm (ví dụ: Đi uống trà sữa...)">
+            <input type="text" id="mImgDate" placeholder="Thời gian (ví dụ: 20/06/2026)">
+            <button class="btn-submit" onclick="saveMobileMemory()">Tải Lên Album</button>
+            <button class="btn-close" onclick="openPopup(false)">Đóng lại</button>
+        </div>
+    </div>
+
+    <!-- Lightbox viewer -->
+    <div class="viewer-overlay" id="viewerOverlay">
+        <button class="viewer-close" onclick="closeViewer()">&times;</button>
+        <div class="viewer-content" id="viewerContent" onclick="event.stopPropagation()">
+            <div id="viewerMedia"></div>
+            <div class="viewer-name" id="viewerName"></div>
+        </div>
+    </div>
+
+    <script>
+        // Media files from img/ folder - auto-generated list
+        const mediaFiles = [
+          { file: "774e06eb-9034-4d79-be06-a5b318e7745dmedia_editing.tmp.jpeg", isVideo: false },
+          { file: "FB_IMG_1766841738146.jpg", isVideo: false },
+          { file: "Messenger_creation_0DC609B2-6061-40A6-A289-50CF91C0CA60.jpeg", isVideo: false },
+          { file: "Messenger_creation_197F21C9-18DE-403D-AAE0-7D129E97686A.jpeg", isVideo: false },
+          { file: "Messenger_creation_2514D7FA-98E7-42F0-99AB-B1E3CF43EE3B.jpeg", isVideo: false },
+          { file: "Messenger_creation_31FBA6F1-CCD0-4DBE-92E6-84588032D0F8.jpeg", isVideo: false },
+          { file: "Messenger_creation_372029B6-2760-49DB-B0FB-C0AB5A32B457.mp4", isVideo: true },
+          { file: "Messenger_creation_3BCC2BA2-CA07-4A5D-A88B-82BCD2CDE772(1).gif", isVideo: false },
+          { file: "Messenger_creation_3BCC2BA2-CA07-4A5D-A88B-82BCD2CDE772(2).gif", isVideo: false },
+          { file: "Messenger_creation_3BCC2BA2-CA07-4A5D-A88B-82BCD2CDE772.mp4", isVideo: true },
+          { file: "Messenger_creation_3E878C31-3DD2-4180-80B4-F994453F18B1.jpeg", isVideo: false },
+          { file: "Messenger_creation_5344258A-513E-4818-A2C5-8EEDBDF6ECCA.jpeg", isVideo: false },
+          { file: "Messenger_creation_55BA73A9-D4CC-4BD6-9E56-55FC16A28BCE.jpeg", isVideo: false },
+          { file: "Messenger_creation_5F7C9D99-3565-458A-8C38-86100EF66BA7.jpeg", isVideo: false },
+          { file: "Messenger_creation_6544D414-EB89-4A83-8D0F-64F3540B8DB5.jpeg", isVideo: false },
+          { file: "Messenger_creation_6E183DA2-BBFC-43B4-9603-64313E7DE6A1.jpeg", isVideo: false },
+          { file: "Messenger_creation_71BCE01F-35E9-4108-93FD-F31D28AB5CC3.jpeg", isVideo: false },
+          { file: "Messenger_creation_721B91AF-B580-4891-81C7-3756EFBC9720.jpeg", isVideo: false },
+          { file: "Messenger_creation_74E72165-A53C-4FD1-AF54-556C099BC3AA.jpeg", isVideo: false },
+          { file: "Messenger_creation_84000D21-3B30-4617-8AD0-5D828741A895.jpeg", isVideo: false },
+          { file: "Messenger_creation_856222F9-3107-4133-A962-B1C236E6D9C1.jpeg", isVideo: false },
+          { file: "Messenger_creation_8BEC3EB3-872A-4172-AE11-42C4991F6DB5.jpeg", isVideo: false },
+          { file: "Messenger_creation_8C3ADA39-1265-47E1-BAE0-4D002C55DB9B.mp4", isVideo: true },
+          { file: "Messenger_creation_9CBD6F7E-946F-4EBF-9B02-0A3A43D8496D.jpeg", isVideo: false },
+          { file: "Messenger_creation_9CF5FF53-7A18-450D-A558-18F604F68D86.jpeg", isVideo: false },
+          { file: "Messenger_creation_A8EEE0CC-1EB3-4CFE-99E0-7C06BA569D6E.jpeg", isVideo: false },
+          { file: "Messenger_creation_A9CD886A-A5C2-447B-87C7-2DE73A257BCD.jpeg", isVideo: false },
+          { file: "Messenger_creation_C3198BDE-1AD5-45CD-9043-3B467F63CB89.jpeg", isVideo: false },
+          { file: "Messenger_creation_D1B988C9-30BF-464E-88F8-67EE145CCBC2.jpeg", isVideo: false },
+          { file: "Messenger_creation_D4908613-0FA0-4AA7-88FB-80DF704EA16A.mp4", isVideo: true },
+          { file: "Messenger_creation_D540AB1D-A7AF-470F-8FA9-33984F123428.jpeg", isVideo: false },
+          { file: "Messenger_creation_F0E2E4DB-47AC-4129-AFC2-DBA6B32CBF6D.jpeg", isVideo: false },
+          { file: "Screenshot_20251129-103003.png", isVideo: false },
+          { file: "Screenshot_20251204-131720.png", isVideo: false },
+          { file: "Screenshot_20251223-125443.png", isVideo: false },
+          { file: "Screenshot_20260607-001513.png", isVideo: false },
+          { file: "Screenshot_20260618-011603.png", isVideo: false }
+        ];
+
+        function initGallery() {
+            const board = document.getElementById('mobilePhotoBoard');
+            let imgCount = 0, vidCount = 0;
+
+            mediaFiles.forEach((media, index) => {
+                const ext = media.file.split('.').pop().toLowerCase();
+                const isVideo = ext === 'mp4';
+                if (isVideo) vidCount++;
+                else imgCount++;
+
+                const card = document.createElement('div');
+                card.classList.add('polaroid-card');
+
+                let mediaHtml = '';
+                if (isVideo) {
+                    mediaHtml = `
+                        <video muted loop playsinline preload="metadata">
+                            <source src="img/${media.file}" type="video/mp4">
+                        </video>
+                        <span class="video-badge">🎬 Video</span>
+                    `;
+                } else {
+                    mediaHtml = `<img src="img/${media.file}" alt="${media.file}" loading="lazy">`;
+                }
+
+                const count = imgCount + vidCount;
+                const label = `Tình yêu ${count + 1}`;
+
+                card.innerHTML = `
+                    ${mediaHtml}
+                    <div class="meta">
+                        <span class="title">${label}</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openViewer(index));
+                board.appendChild(card);
+            });
+
+            document.getElementById('mediaCount').textContent = `📸 ${imgCount} ảnh & 🎬 ${vidCount} video`;
+        }
+
+        let currentViewerIndex = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function openViewer(index) {
+            currentViewerIndex = index;
+            const overlay = document.getElementById('viewerOverlay');
+            const container = document.getElementById('viewerMedia');
+            const nameEl = document.getElementById('viewerName');
+            const media = mediaFiles[index];
+            const ext = media.file.split('.').pop().toLowerCase();
+            const isVideo = ext === 'mp4';
+
+            container.innerHTML = '';
+            if (isVideo) {
+                const video = document.createElement('video');
+                video.controls = true;
+                video.autoplay = true;
+                video.innerHTML = `<source src="img/${media.file}" type="video/mp4">`;
+                container.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = `img/${media.file}`;
+                img.alt = media.file;
+                container.appendChild(img);
+            }
+
+            nameEl.textContent = `Tình yêu ${index + 1}`;
+            overlay.classList.add('active');
+            touchStartX = 0;
+            touchEndX = 0;
+        }
+
+        function navigateViewer(direction) {
+            const newIndex = currentViewerIndex + direction;
+            if (newIndex >= 0 && newIndex < mediaFiles.length) {
+                openViewer(newIndex);
+            }
+        }
+
+        function closeViewer() {
+            document.getElementById('viewerOverlay').classList.remove('active');
+            document.getElementById('viewerMedia').innerHTML = '';
+        }
+
+        // Touch swipe for viewer
+        document.addEventListener('touchstart', (e) => {
+            const overlay = document.getElementById('viewerOverlay');
+            if (!overlay.classList.contains('active')) return;
+            // Don't capture if touching video controls
+            if (e.target.tagName === 'VIDEO') return;
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const overlay = document.getElementById('viewerOverlay');
+            if (!overlay.classList.contains('active')) return;
+            if (touchStartX === 0) return;
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            const threshold = 50;
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    navigateViewer(1); // Swipe left → next
+                } else {
+                    navigateViewer(-1); // Swipe right → previous
+                }
+            }
+        }, { passive: true });
+
+        // Keyboard arrow keys
+        document.addEventListener('keydown', (e) => {
+            const overlay = document.getElementById('viewerOverlay');
+            if (!overlay.classList.contains('active')) return;
+            if (e.key === 'Escape') closeViewer();
+            if (e.key === 'ArrowLeft') navigateViewer(-1);
+            if (e.key === 'ArrowRight') navigateViewer(1);
+        });
+
+        // Desktop click left/right half of viewer to navigate
+        document.getElementById('viewerOverlay').addEventListener('click', (e) => {
+            // Only if clicking directly on overlay background (not on content)
+            if (e.target === e.currentTarget) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                if (clickX < rect.width / 2) {
+                    navigateViewer(-1);
+                } else {
+                    navigateViewer(1);
+                }
+            }
+        });
+
+        // Heart bubbles
+        function initHearts() {
+            const body = document.body;
+            for(let i=0; i<8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-bubble');
+                    heart.style.left = Math.random() * 90 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                    body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 8000);
+                }, i * 800);
+            }
+        }
+        setInterval(initHearts, 7000);
+        initHearts();
+
+        function openPopup(status) {
+            const popup = document.getElementById('mobilePopup');
+            if(status) popup.classList.add('active');
+            else popup.classList.remove('active');
+        }
+
+        window.onload = function() {
+            initGallery();
+            const stored = JSON.parse(localStorage.getItem('mobile_love_db')) || [];
+            stored.forEach(data => appendToUI(data.url, data.title, data.date));
+        };
+
+        function saveMobileMemory() {
+            const url = document.getElementById('mImgUrl').value || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400';
+            const title = document.getElementById('mImgTitle').value || 'Khoảnh khắc đáng nhớ';
+            const date = document.getElementById('mImgDate').value || 'Mới đây';
+
+            appendToUI(url, title, date);
+
+            const stored = JSON.parse(localStorage.getItem('mobile_love_db')) || [];
+            stored.push({url, title, date});
+            localStorage.setItem('mobile_love_db', JSON.stringify(stored));
+
+            document.getElementById('mImgUrl').value = '';
+            document.getElementById('mImgTitle').value = '';
+            document.getElementById('mImgDate').value = '';
+            openPopup(false);
+        }
+
+        function appendToUI(url, title, date) {
+            const board = document.getElementById('mobilePhotoBoard');
+            const timeline = document.getElementById('mobileTimeline');
+
+            const card = document.createElement('div');
+            card.classList.add('polaroid-card');
+            card.innerHTML = `
+                <img src="${url}" alt="Love">
+                <div class="meta">
+                    <span class="title">${title}</span>
+                    <span class="date">${date}</span>
+                </div>
+            `;
+            board.appendChild(card);
+
+            const item = document.createElement('div');
+            item.classList.add('timeline-item');
+            item.innerHTML = `
+                <span class="t-date">${date}</span>
+                <span class="t-text">${title}</span>
+            `;
+            timeline.insertBefore(item, timeline.firstChild);
+        }
+    </script>
+</body>
+</html>
